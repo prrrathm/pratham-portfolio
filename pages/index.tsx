@@ -1,6 +1,6 @@
 import Head from "next/head";
 import Image from "next/image";
-import { Inter } from "@next/font/google";
+import { Inter } from "next/font/google";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import Link from "next/link";
@@ -22,36 +22,53 @@ export default function Home() {
 				/>
 				<link rel="icon" href="/favicon.ico" />
 			</Head>
-			<main className=" dark:bg-black bg-white text-slate-800 dark:text-zinc-50 px-10 md:px-56 flex flex-col gap-10 items-center md:items-start antialiased selection:bg-blue-200 ">
+			<main className=" dark:bg-black bg-white text-slate-800 dark:text-zinc-200 px-10 md:px-56 flex flex-col gap-10 items-center md:items-start antialiased selection:bg-blue-200 font-mono overflow-x-hidden">
 				{/* About */}
-				<div className="flex flex-col gap-10 w-fit md:min-h-[80vh] justify-center tracking-wide mt-36 mx-2 md:m-10 md:mb-0 mr-5">
-					<div className="flex flex-col md:gap-10">
-						<h1
-							className="text-5xl md:text-[5rem]"
-							style={{ fontFamily: "'Old Standard TT', serif" }}
-						>
-							Hello! I&apos;m Pratham.
-						</h1>
-						<h1
-							className="text-5xl md:text-[4.5rem] italic"
-							style={{ fontFamily: "'Old Standard TT', serif" }}
-						>
-							Frontend Developer
-						</h1>
+				<div className="flex gap-10 w-full md:min-h-[80vh] justify-center items-center tracking-wide py-20">
+					<div className="basis-1/2 ">
+						<Image
+							src="https://media1.tenor.com/m/8h4amgZeeDMAAAAd/1mposter-imposter.gif"
+							// fill
+							height={300}
+							width={500}
+							alt="piano"
+						/>
 					</div>
-					<div className="flex flex-row-reverse">
-						<p className="text-2xl md:w-1/2">
-							I&apos;m a Frontend Developer based working from Delhi. Started
-							learning web development when i was 14, ever since then I&apos;m
-							building interfaces with state of art, scalable technologies and .
-						</p>
+					<div className="flex flex-col gap-2 basis-1/2">
+						<div className="text-5xl flex justify-end font-medium">
+							Hello! I&apos;m Pratham.
+							{/* <h1
+								className="text-5xl md:text-[4.5rem] italic"
+								style={{ fontFamily: "'Old Standard TT', serif" }}
+							>
+								Frontend Developer
+							</h1> */}
+						</div>
+						<div className="flex ">
+							<p className="text-lg text-justify">
+								I&apos;m a Frontend Developer based working from Delhi. Started
+								learning web development when i was 14, ever since then I&apos;m
+								building interfaces with state of art, scalable technologies and
+								.
+							</p>
+						</div>
 					</div>
 				</div>
 				{/* <div className="">
 						<img src="img1.jpg" className=""></img>
 					</div> */}
 				{/* Projects */}
-
+				<div className="h-screen w-screen">
+					Hello this is me
+					<Image
+						src="https://c.tenor.com/SIh48FivWyEAAAAd/tenor.gif"
+						// fill
+						height={300}
+						width={500}
+						alt="piano"
+					/>
+					{/* <div className="" style={{backgroundImage: "ima"}}></div> */}
+				</div>
 				<div className="flex flex-col gap-10 pb-5 w-full">
 					<div className="flex w-full items-center gap-10">
 						<h2 className=" text-3xl font-bold text-center md:text-left">
@@ -59,7 +76,7 @@ export default function Home() {
 						</h2>
 						<div className="hidden md:block bg-blue-400/80 h-[1px] w-full"></div>
 					</div>
-					<div className="flex md:flex-wrap flex-col md:flex-row gap-4 justify-center md:justify-start items-stretch">
+					<div className="grid grid-cols-1 md:grid-cols-3 justify-between w-full gap-4">
 						{workData.map((item, iter) => {
 							return (
 								<WorkCard

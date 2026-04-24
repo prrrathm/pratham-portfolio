@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600&family=Old+Standard+TT:wght@700&family=Shippori+Mincho:wght@600&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -8,4 +10,12 @@
 	}
 } */
 
-@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@600&family=Old+Standard+TT:wght@700&family=Shippori+Mincho:wght@600&display=swap");
+
+.noise-bg {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
+	opacity: 0.3;
+}
+
+.piano {
+	background-image: url("https://media1.tenor.com/m/8h4amgZeeDMAAAAd/1mposter-imposter.gif");
+}

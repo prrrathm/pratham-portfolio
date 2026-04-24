@@ -15,8 +15,8 @@ const Navbar = () => {
 		setSocialsCard(!socialsCard);
 	};
 	return (
-		<div className="fixed top-0 left-0 right-0 md:left-10 md:right-full md:inset-y-9 py-6 px-2 md:py-5 md:flex justify-center items-center">
-			<div className="flex md:flex-col justify-between items-center dark:bg-zinc-800/40 bg-gray-100/50 border border-gray-300 dark:border-gray-700 md:min-h-[90vh] text-md px-5 py-3 md:px-4 md:py-10 rounded-3xl backdrop-blur-sm md:backdrop-blur-none">
+		<div className="fixed top-0 left-0 right-0 md:left-10 md:right-full md:inset-y-9 py-6 px-2 md:py-5 md:flex justify-center items-center z-50">
+			<div className="flex md:flex-col justify-between items-center dark:bg-zinc-800/40 bg-gray-100/50 border border-gray-300 dark:border-gray-700 md:min-h-[90vh] text-md px-5 py-3 md:px-4 md:py-10 rounded-3xl backdrop-blur-sm">
 				<Link
 					href=""
 					className="transition-colors hover:bg-zinc-400/20 p-1 rounded-xl"
