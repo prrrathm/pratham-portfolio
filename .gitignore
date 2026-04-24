@@ -4,7 +4,9 @@
 /node_modules
 /.pnp
 .pnp.js
-
+pnpm-lock.yaml
+bun.lock
+yarn.lock
 # testing
 /coverage
 
@@ -27,6 +29,7 @@ yarn-error.log*
 
 # local env files
 .env*.local
+.env
 
 # vercel
 .vercel
