@@ -5,8 +5,8 @@
 /.pnp
 .pnp.js
 pnpm-lock.yaml
-bun.lock
-yarn.lock
+# bun.lock
+# yarn.lock
 # testing
 /coverage
 
