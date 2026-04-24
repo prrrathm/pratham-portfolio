@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import React, { useState } from "react";
 import { VscColorMode } from "react-icons/vsc";
 import { RxHamburgerMenu } from "react-icons/rx";
@@ -9,7 +10,6 @@ import classNames from "classnames";
 const Navbar = () => {
 	const { systemTheme, theme, setTheme } = useTheme();
 	const currentTheme = theme === "system" ? systemTheme : theme;
-	console.log(theme);
 	const [socialsCard, setSocialsCard] = useState(false);
 	const closeSocialsCard = () => {
 		setSocialsCard(!socialsCard);
@@ -18,10 +18,15 @@ const Navbar = () => {
 		<div className="fixed top-0 left-0 right-0 md:left-10 md:right-full md:inset-y-9 py-6 px-2 md:py-5 md:flex justify-center items-center">
 			<div className="flex md:flex-col justify-between items-center dark:bg-zinc-800/40 bg-gray-100/50 border border-gray-300 dark:border-gray-700 md:min-h-[90vh] text-md px-5 py-3 md:px-4 md:py-10 rounded-3xl backdrop-blur-sm md:backdrop-blur-none">
 				<Link
-					href=""
+					href="/"
 					className="transition-colors hover:bg-zinc-400/20 p-1 rounded-xl"
 				>
-					<img src="./program-badges-32.png" />
+					<Image
+						src="/program-badges-32.png"
+						alt="logo"
+						width={32}
+						height={32}
+					/>
 				</Link>
 				<ul className="flex md:flex-col gap-5 font-semibold text-gray-600/50">
 					<li>

@@ -1,5 +1,6 @@
 import React from "react";
 import classNames from "classnames";
+import Image from "next/image";
 import { RxCross2 } from "react-icons/rx";
 const Socials = (props: { visible: boolean; crossClick: any }) => {
 	// visible = false;
@@ -26,7 +27,7 @@ const Socials = (props: { visible: boolean; crossClick: any }) => {
 						<RxCross2 />
 					</li>
 					<li className="py-3">
-						<img src="./program-badges-96.png" />
+						<Image src="/program-badges-96.png" alt="program badges" width={96} height={96} />
 					</li>
 					<li className="cursor-pointer transition-colors hover:text-blue-400/100">
 						LinkedIn

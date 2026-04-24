@@ -20,7 +20,7 @@ export default function Home() {
 					name="keywords"
 					content="Pratham Sharma Frontend Developer React Reactjs Nextjs Freelancer"
 				/>
-				<link rel="icon" href="/favicon.ico" />
+				<link rel="icon" href="/program-badges-32.ico" />
 			</Head>
 			<main className=" dark:bg-black bg-white text-slate-800 dark:text-zinc-50 px-10 md:px-56 flex flex-col gap-10 items-center md:items-start antialiased selection:bg-blue-200 ">
 				{/* About */}

@@ -1,4 +1,5 @@
 import Head from "next/head";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { useForm, Controller } from "react-hook-form";
@@ -42,7 +43,9 @@ function PriorityDots({ value }: { value: number }) {
 				<span
 					key={i}
 					className={`w-2 h-2 rounded-full ${
-						i <= value ? "bg-blue-500 dark:bg-blue-400" : "bg-slate-300 dark:bg-slate-600"
+						i <= value
+							? "bg-blue-500 dark:bg-blue-400"
+							: "bg-slate-300 dark:bg-slate-600"
 					}`}
 				/>
 			))}
@@ -64,20 +67,14 @@ function TaskCard({
 		<Card className="w-full max-w-full overflow-hidden flex flex-col gap-3 p-2 md:p-4 hover:border-slate-500 transition-colors">
 			<CardHeader className="flex flex-wrap items-start justify-between gap-2 p-0">
 				<div className="flex flex-col gap-1 min-w-0 flex-1">
-					{task.link ? (
-						<a
-							href={task.link}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="block w-full font-semibold text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors truncate"
-						>
-							{task.name}
-						</a>
-					) : (
-						<span className="block w-full font-semibold text-slate-900 dark:text-slate-100 truncate">
-							{task.name}
-						</span>
-					)}
+					<Link
+						href={task.link ?? `https://notion.so/${task.id.replace(/-/g, "")}`}
+						target="_blank"
+						rel="noopener noreferrer"
+						className="block w-full font-semibold text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors truncate"
+					>
+						{task.name}
+					</Link>
 					<span className="block w-full text-xs text-slate-600 dark:text-slate-400 truncate">
 						{task.subject}
 					</span>
@@ -148,15 +145,14 @@ export default function StudyPage() {
 		router.push("/login");
 	}
 
-	const { register, handleSubmit, control, setValue } =
-		useForm<GenerateFormValues>({
-			defaultValues: {
-				count: 5,
-				subjects: [],
-				priorities: [0, 1, 2, 3],
-				difficulties: [],
-			},
-		});
+	const { handleSubmit, control, setValue } = useForm<GenerateFormValues>({
+		defaultValues: {
+			count: 5,
+			subjects: [],
+			priorities: [0, 1, 2, 3],
+			difficulties: [],
+		},
+	});
 
 	const fetchTodayTasks = useCallback(() => {
 		setLoading(true);
@@ -244,12 +240,34 @@ export default function StudyPage() {
 						<label className="text-sm text-slate-600 dark:text-slate-400">
 							Number of topics (1–10)
 						</label>
-						<input
-							type="number"
-							min={1}
-							max={10}
-							{...register("count", { valueAsNumber: true, min: 1, max: 10 })}
-							className="w-24 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-blue-500"
+						<Controller
+							name="count"
+							control={control}
+							render={({ field }) => (
+								<div className="flex items-center gap-2">
+									<button
+										type="button"
+										onClick={() => field.onChange(Math.max(1, field.value - 1))}
+										disabled={field.value <= 1}
+										className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-400 hover:border-slate-500 dark:hover:border-slate-400 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+									>
+										−
+									</button>
+									<span className="w-6 text-center text-sm font-medium tabular-nums">
+										{field.value}
+									</span>
+									<button
+										type="button"
+										onClick={() =>
+											field.onChange(Math.min(10, field.value + 1))
+										}
+										disabled={field.value >= 10}
+										className="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-400 hover:border-slate-500 dark:hover:border-slate-400 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+									>
+										+
+									</button>
+								</div>
+							)}
 						/>
 					</div>
 
@@ -346,7 +364,9 @@ export default function StudyPage() {
 														<span
 															key={i}
 															className={`w-1.5 h-1.5 rounded-full ${
-																i <= p ? "bg-current" : "bg-slate-400 dark:bg-slate-600"
+																i <= p
+																	? "bg-current"
+																	: "bg-slate-400 dark:bg-slate-600"
 															}`}
 														/>
 													))}
@@ -366,12 +386,33 @@ export default function StudyPage() {
 						className="self-start flex items-center gap-2 px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed text-sm font-semibold transition-colors text-white"
 					>
 						{(generating || loading) && (
-							<svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
-								<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-								<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+							<svg
+								className="animate-spin w-4 h-4"
+								viewBox="0 0 24 24"
+								fill="none"
+							>
+								<circle
+									className="opacity-25"
+									cx="12"
+									cy="12"
+									r="10"
+									stroke="currentColor"
+									strokeWidth="4"
+								/>
+								<path
+									className="opacity-75"
+									fill="currentColor"
+									d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+								/>
 							</svg>
 						)}
-						{generating ? "Generating…" : loading ? "Loading…" : "Generate"}
+						{generating
+							? "Generating…"
+							: loading
+							? "Loading…"
+							: tasks.length > 0
+							? "Re-Generate"
+							: "Generate"}
 					</button>
 
 					{error && <p className="text-red-400 text-sm">{error}</p>}
@@ -400,9 +441,24 @@ export default function StudyPage() {
 
 					{(loading || generating) && (
 						<div className="flex items-center gap-2 text-slate-600 dark:text-slate-400 text-sm">
-							<svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
-								<circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-								<path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+							<svg
+								className="animate-spin w-4 h-4"
+								viewBox="0 0 24 24"
+								fill="none"
+							>
+								<circle
+									className="opacity-25"
+									cx="12"
+									cy="12"
+									r="10"
+									stroke="currentColor"
+									strokeWidth="4"
+								/>
+								<path
+									className="opacity-75"
+									fill="currentColor"
+									d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+								/>
 							</svg>
 							{generating ? "Generating tasks…" : "Loading…"}
 						</div>
