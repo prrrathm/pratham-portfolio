@@ -34,7 +34,7 @@ export default function LoginClient() {
 	}
 
 	return (
-		<main className="min-h-screen flex items-center justify-center px-4">
+		<main className="min-h-screen flex items-center justify-center px-4 dark:bg-black bg-white">
 			<div className="w-full max-w-sm flex flex-col gap-6">
 				<div>
 					<h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">

@@ -4,7 +4,7 @@ import workData from "../public/workData.json";
 
 export default function Home() {
 	return (
-		<main className="dark:bg-black bg-white text-slate-800 dark:text-zinc-50 px-10 md:px-56 flex flex-col gap-10 items-center md:items-start antialiased selection:bg-blue-200">
+	<main className="dark:bg-black bg-white text-slate-800 dark:text-zinc-50 px-10 md:px-56 flex flex-col gap-10 items-center md:items-start antialiased selection:bg-blue-200">
 			{/* About */}
 			<div className="flex flex-col gap-10 w-fit md:min-h-[80vh] justify-center tracking-wide mt-36 mx-2 md:m-10 md:mb-0 mr-5">
 				<div className="flex flex-col md:gap-10">

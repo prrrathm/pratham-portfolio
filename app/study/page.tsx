@@ -1,10 +1,15 @@
-import type { Metadata } from "next";
 import StudyClient from "./StudyClient";
 
-export const metadata: Metadata = {
-	title: "Study Dashboard — Pratham",
-};
-
 export default function StudyPage() {
-	return <StudyClient />;
+	return (
+		<>
+			<head>
+				<title>Study Dashboard — Pratham</title>
+				<link rel="icon" type="image/png" href="/icon.png" />
+				<link rel="shortcut icon" href="/icon.png" />
+				<link rel="apple-touch-icon" href="/apple-icon.png" />
+			</head>
+			<StudyClient />
+		</>
+	);
 }

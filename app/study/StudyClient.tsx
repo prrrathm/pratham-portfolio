@@ -207,7 +207,7 @@ export default function StudyClient() {
 	const done = tasks.filter((t) => t.status === "Done").length;
 
 	return (
-		<main className="min-h-screen pt-28 md:pt-10 text-slate-900 dark:text-slate-100 px-4 md:px-12 py-10 w-[100%] md:max-w-4xl mx-auto flex flex-col gap-10">
+		<main className="min-h-screen pt-12 md:pt-10 text-slate-900 dark:text-slate-100 px-4 md:px-12 pb-28 w-[100%] md:max-w-4xl mx-auto flex flex-col gap-10 dark:bg-black bg-white">
 			<div className="flex items-start justify-between gap-4">
 				<div>
 					<h1 className="text-3xl font-bold tracking-tight">Planner</h1>
@@ -226,7 +226,7 @@ export default function StudyClient() {
 			{/* Generate form */}
 			<form
 				onSubmit={handleSubmit(onGenerate)}
-				className="flex flex-col gap-4 p-5 rounded-2xl w-full border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/40"
+				className="flex flex-col gap-4 p-5 rounded-2xl w-full border border-slate-200 dark:border-slate-700"
 			>
 				<h2 className="font-semibold text-lg">Generate Tasks</h2>
 
