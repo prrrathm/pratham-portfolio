@@ -1,4 +1,5 @@
 "use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import React, { useState } from "react";
@@ -7,6 +8,8 @@ import { RxHamburgerMenu } from "react-icons/rx";
 import { useTheme } from "next-themes";
 import Socials from "./Socials";
 import classNames from "classnames";
+import GlassPanel from "./GlassPanel";
+
 const Navbar = () => {
 	const { systemTheme, theme, setTheme } = useTheme();
 	const currentTheme = theme === "system" ? systemTheme : theme;
@@ -14,53 +17,60 @@ const Navbar = () => {
 	const closeSocialsCard = () => {
 		setSocialsCard(!socialsCard);
 	};
+
 	return (
-		<div className="fixed md:top-0 bottom-2 left-0 right-0 md:left-10 md:right-full md:inset-y-9 py-6 px-2 md:py-5 md:flex justify-center items-center">
-			<div className="flex md:flex-col justify-between items-center dark:bg-zinc-800/40 bg-gray-100/50 border border-gray-300 dark:border-gray-700 md:min-h-[90vh] text-md px-5 py-3 md:px-4 md:py-10 rounded-3xl backdrop-blur-sm md:backdrop-blur-none">
-				<Link
-					href="/"
-					className="transition-colors hover:bg-zinc-400/20 p-1 rounded-xl"
-				>
-					<Image
-						src="/program-badges-32.png"
-						alt="logo"
-						width={32}
-						height={32}
-					/>
-				</Link>
-				<ul className="flex md:flex-col gap-5 font-semibold text-gray-600/50">
-					<li>
-						<button
-							className="drop-shadow-md hover:text-blue-400/100 hover:drop-shadow-xl hover:ease-out duration-200 transition-colors hover:bg-zinc-400/20 p-2 rounded-lg"
-							onClick={() =>
-								theme == "dark" ? setTheme("light") : setTheme("dark")
-							}
-						>
-							<VscColorMode className="h-5 w-5 text-gray-800 dark:text-gray-300" />
-						</button>
-					</li>
-					<li>
-						<button
-							className="drop-shadow-md hover:text-blue-400/100 hover:drop-shadow-xl hover:ease-out duration-200 transition-colors hover:bg-zinc-400/20 p-2 rounded-lg"
-							onClick={() => {
-								console.log("menu switch");
-								setSocialsCard(!socialsCard);
-							}}
-						>
-							<RxHamburgerMenu className="h-5 w-5 text-gray-800 dark:text-gray-300" />
-						</button>
-					</li>
-				</ul>
-			</div>
+		<div className="fixed md:top-0 bottom-2 left-0 right-0 md:left-10 md:right-full md:inset-y-9 py-6 px-2 md:py-5 md:flex justify-center items-center z-50 w-max">
+			<GlassPanel
+				rounded="rounded-3xl"
+				// enableLensing={false}
+				// tint={0.1}
+				// blur={16}
+				className="px-5 py-3 md:px-4 md:py-10 md:min-h-[90vh] w-[95vw] md:w-16"
+			>
+				<div className="flex md:flex-col justify-between items-center flex-1 w-full text-md">
+					<Link
+						href="/"
+						className="transition-colors hover:bg-white/10 p-2 md:p-0 rounded-xl"
+					>
+						<Image
+							src="/program-badges-32.png"
+							alt="logo"
+							width={32}
+							height={32}
+						/>
+					</Link>
+					<ul className="flex md:flex-col gap-5 font-semibold">
+						{/* <li>
+							<button
+								className="drop-shadow-md hover:text-blue-400 hover:drop-shadow-xl hover:ease-out duration-200 transition-colors hover:bg-white/10 p-2 rounded-lg"
+								onClick={() =>
+									theme == "dark" ? setTheme("light") : setTheme("dark")
+								}
+							>
+								<VscColorMode className="h-5 w-5 text-zinc-300" />
+							</button>
+						</li> */}
+						<li>
+							<button
+								className="drop-shadow-md hover:text-blue-400 hover:drop-shadow-xl hover:ease-out duration-200 transition-colors hover:bg-white/10 p-2 rounded-lg"
+								onClick={() => {
+									setSocialsCard(!socialsCard);
+								}}
+							>
+								<RxHamburgerMenu className="h-5 w-5 text-zinc-300" />
+							</button>
+						</li>
+					</ul>
+				</div>
+			</GlassPanel>
+
 			<div
 				className={classNames({
-					"fixed inset-0 dark:bg-white/10 bg-black/10 transition-opacity ease-in-out duration-2000":
-						true,
+					"fixed inset-0 bg-black/20 transition-opacity ease-in-out duration-300": true,
 					"translate-y-[1000px] opacity-0": !socialsCard,
-					" translate-x-0 opacity-100": socialsCard,
+					"translate-x-0 opacity-100": socialsCard,
 				})}
 				onClick={() => {
-					// props.visible = false;
 					setSocialsCard(!socialsCard);
 				}}
 			></div>

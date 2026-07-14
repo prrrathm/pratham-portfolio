@@ -1,54 +1,81 @@
-import React from "react";
 import Link from "next/link";
+
 const Footer = () => {
+	const socialLinks = [
+		{
+			id: "github",
+			label: "Github",
+			url: "https://github.com/prrrathm",
+		},
+		{
+			id: "linkedin",
+			label: "Linkedin",
+			url: "https://www.linkedin.com/in/pratham-sharma-278aab212/",
+		},
+		{
+			id: "substack",
+			label: "Substack",
+			url: "https://prrrathm.substack.com",
+		},
+	];
+
+	const buildTools = [
+		{
+			id: "nextjs",
+			label: "Next.js",
+			url: "https://nextjs.org",
+		},
+		{
+			id: "tailwind",
+			label: "Tailwind",
+			url: "https://tailwindcss.com",
+		},
+		{
+			id: "threejs",
+			label: "Three.js",
+			url: "https://threejs.org",
+		},
+		{
+			id: "motion.js",
+			label: "Motion.js",
+			url: "https://motion.dev",
+		},
+	];
+
 	return (
-		<div className="w-full pt-20 pb-10 md:pb-64 px-5">
-			<div className="flex gap-2 text-lg text-gray-400 font-semibold">
-				<Link
-					href="https://github.com/prrrathm"
-					target="_blank"
-					className="text-gray-500/80 drop-shadow-sm hover:text-gray-500 hover:ease-in duration-150 hover:drop-shadow-lg cursor-pointer"
-				>
-					Github
-				</Link>
-				<Link
-					href="https://www.linkedin.com/in/pratham-sharma-278aab212/"
-					target="_blank"
-					className="text-gray-500/80 drop-shadow-sm hover:text-gray-500 hover:ease-in duration-150 hover:drop-shadow-lg cursor-pointer"
-				>
-					Linkedin
-				</Link>
-				<Link
-					href="https://twitter.com/prrrathm"
-					target="_blank"
-					className="text-gray-500/80 drop-shadow-sm hover:text-gray-500 hover:ease-in duration-150 hover:drop-shadow-lg cursor-pointer"
-				>
-					Twitter
-				</Link>
-			</div>
-			<div className="flex text-lg text-gray-400/90 font-medium gap-1 ">
-				Build with
-				<Link
-					href=""
-					className="hover:underline underline-offset-2 text-blue-400/80"
-				>
-					Next.js
-				</Link>
-				,
-				<Link
-					href=""
-					className="hover:underline underline-offset-2 text-blue-400/80"
-				>
-					Tailwind
-				</Link>
-				and
-				<Link
-					href=""
-					className="hover:underline underline-offset-2 text-blue-400/80"
-				>
-					Vercel
-				</Link>
-				.
+		<div
+			style={{ fontFamily: "'Geist Pixel', serif" }}
+			className="w-full pt-20 pb-10 md:pb-64 px-5"
+		>
+			<div className="rounded-2xl p-8">
+				<div className="flex flex-col md:flex-row justify-between items-center gap-6">
+					<div className="flex gap-6 text-lg font-semibold">
+						{socialLinks.map((item) => (
+							<Link
+								key={item.id}
+								href={item.url}
+								target="_blank"
+								className="text-zinc-200 hover:text-white hover:drop-shadow-lg cursor-pointer transition-colors"
+							>
+								{item.label}
+							</Link>
+						))}
+					</div>
+					<div className="flex text-sm md:text-lg text-zinc-500 font-medium gap-1">
+						Built with
+						{buildTools.map((item, iter) => (
+							<Link
+								key={item.id}
+								href="https://nextjs.org"
+								target="_blank"
+								className="hover:underline underline-offset-2 text-[#f7057a]"
+							>
+								{item.label}
+								{iter < buildTools.length - 1 ? "," : "."}
+							</Link>
+						))}
+					</div>
+				</div>
 			</div>
 		</div>
 	);
